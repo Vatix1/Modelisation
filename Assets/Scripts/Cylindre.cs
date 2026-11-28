@@ -10,7 +10,10 @@ public class Cylindre : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        GetComponent<MeshFilter>().mesh = Cilyndre(rayon, hauteur, nbMeridiens);
+        Mesh m = Cilyndre(rayon, hauteur, nbMeridiens);
+        MeshColor.ColorTriangle(m);
+        GetComponent<MeshFilter>().mesh = m;
+        GetComponent<MeshRenderer>().material = MeshColor.MaterialCouleur();
     }
 
     public static Mesh Cilyndre(float rayon, float hauteur, int nbMeridiens)

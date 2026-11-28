@@ -13,7 +13,10 @@ public class M_Cone : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        GetComponent<MeshFilter>().mesh = Cone(rayon, hauteur, tronc, nbMeridiens);
+        Mesh m = Cone(rayon, hauteur, tronc, nbMeridiens);
+        MeshColor.ColorTriangle(m);
+        GetComponent<MeshFilter>().mesh = m;
+        GetComponent<MeshRenderer>().material = MeshColor.MaterialCouleur();
     }
 
     public static Mesh Cone(float rayon, float hauteur, float tronc, int nbMeridiens)

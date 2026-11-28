@@ -10,7 +10,10 @@ public class M_Sphere : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        GetComponent<MeshFilter>().mesh = Sphere(rayon, nbParalleles, nbMeridiens);
+        Mesh m = Sphere(rayon, nbParalleles, nbMeridiens);
+        MeshColor.ColorTriangle(m);
+        GetComponent<MeshFilter>().mesh = m;
+        GetComponent<MeshRenderer>().material = MeshColor.MaterialCouleur();
     }
 
     public static Mesh Sphere(float rayon, int nbParalleles, int nbMeridiens)
