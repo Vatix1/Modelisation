@@ -10,7 +10,7 @@ public class MeshBuilder : MonoBehaviour
     {
         string path = System.IO.Path.Combine(Application.streamingAssetsPath, fichieroff);
         Mesh m = MeshLoad.ChargerOFFDepuisFichier(fichieroff);
-        MeshColor.ColorTriangle(m);
+        //MeshColor.ColorTriangle(m);
         GetComponent<MeshRenderer>().material = MeshColor.MaterialCouleur();
         GetComponent<MeshFilter>().mesh = m;
     }
